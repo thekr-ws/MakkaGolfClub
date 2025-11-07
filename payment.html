@@ -1,0 +1,60 @@
+<!-- File: payment.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Makka Golf Club Payment</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: #f8fff8; font-family: 'Poppins', sans-serif; }
+    .card { max-width: 650px; margin: 50px auto; padding: 30px; border-radius: 15px; background: #fff; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+    h2 { color: #157347; font-weight: 700; text-align: center; margin-bottom: 20px; }
+    .btn-success { background-color: #198754; border: none; }
+    .btn-success:hover { background-color: #157347; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h2>Payment Page</h2>
+      <div id="paymentInfo" class="text-center mb-4">Loading registration details...</div>
+
+      <form id="paymentForm" class="text-center">
+        <div class="mb-3">
+          <input type="text" id="pname" class="form-control text-center mb-3" readonly>
+          <input type="text" id="ptype" class="form-control text-center mb-3" readonly>
+          <input type="text" id="pamount" class="form-control text-center" readonly>
+        </div>
+        <div class="d-flex justify-content-center gap-3">
+          <button type="button" id="payNow" class="btn btn-success px-4">Pay Now</button>
+          <a href="registration.html" class="btn btn-outline-success px-4">Back to Registration</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>
+    $(function(){
+      const regRaw = localStorage.getItem('golfRegistration');
+      if(!regRaw){
+        $('#paymentInfo').html('<div class="alert alert-warning">⚠️ No registration found. Please register first.</div>');
+        return;
+      }
+
+      const reg = JSON.parse(regRaw);
+      $('#paymentInfo').html(`<p>Welcome <strong>${reg.fullName}</strong>! Please review your membership details below.</p>`);
+      $('#pname').val(`Name: ${reg.fullName}`);
+      $('#ptype').val(`Membership Type: ${reg.membership}`);
+      $('#pamount').val(`Payment Amount: RM${Number(reg.amount).toFixed(2)}`);
+
+      $('#payNow').on('click', function(){
+        alert(`Payment successful! Thank you, ${reg.fullName}.`);
+        localStorage.removeItem('golfRegistration');
+        window.location.href = 'registration.html';
+      });
+    });
+  </script>
+</body>
+</html>

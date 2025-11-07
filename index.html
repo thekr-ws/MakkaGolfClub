@@ -1,0 +1,107 @@
+<!-- File: registration.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Makka Golf Club Registration</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: #f8fff8; font-family: 'Poppins', sans-serif; }
+    .card { max-width: 750px; margin: 40px auto; padding: 30px; border-radius: 15px; background: #fff; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); }
+    h2 { color: #157347; font-weight: 700; text-align: center; margin-bottom: 20px; }
+    label { font-weight: 500; }
+    .btn-main { background: #198754; color: #fff; border: none; }
+    .btn-main:hover { background: #157347; }
+    .alert { display: none; }
+    .modal-content { border-radius: 15px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h2>Makka Golf Club Registration</h2>
+      <form id="regForm">
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label for="fullName" class="form-label">Full Name</label>
+            <input type="text" id="fullName" class="form-control" placeholder="Enter full name">
+          </div>
+          <div class="col-md-6">
+            <label for="email" class="form-label">Email Address</label>
+            <input type="email" id="email" class="form-control" placeholder="Enter email">
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label for="membership" class="form-label">Membership Type</label>
+            <select id="membership" class="form-select">
+              <option value="">Select Membership</option>
+              <option value="Regular" data-amount="100">Regular Member - RM100</option>
+              <option value="Premium" data-amount="200">Premium Member - RM200</option>
+              <option value="Junior" data-amount="50">Junior Member - RM50</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label for="experience" class="form-label">Experience Level (Years)</label>
+            <input type="number" id="experience" class="form-control" min="0" value="0">
+          </div>
+        </div>
+
+        <div class="text-center mt-4">
+          <button type="button" id="submitBtn" class="btn btn-main px-4 py-2">Submit Registration</button>
+        </div>
+      </form>
+
+      <div id="popup" class="alert alert-danger mt-3 text-center">⚠️ Please fill in all fields before submitting!</div>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content text-center">
+        <div class="modal-header border-0">
+          <h5 class="modal-title w-100 text-success">Registration Successful 🎉</h5>
+        </div>
+        <div class="modal-body">
+          <p id="successMsg" class="mb-3"></p>
+          <a href="payment.html" class="btn btn-success">Proceed to Payment</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    $(function() {
+      const popup = $('#popup');
+      const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+
+      $('#submitBtn').on('click', function() {
+        popup.hide();
+        const fullName = $('#fullName').val().trim();
+        const email = $('#email').val().trim();
+        const membership = $('#membership').val();
+        const amount = $('#membership option:selected').data('amount');
+        const experience = $('#experience').val();
+
+        if (!fullName || !email || !membership || !amount || experience === '') {
+          popup.fadeIn(300);
+          return;
+        }
+
+        const reg = { fullName, email, membership, amount, experience };
+        localStorage.setItem('golfRegistration', JSON.stringify(reg));
+
+        $('#successMsg').hide().text(`Hi ${fullName}, you have registered as a ${membership} Member (RM${amount}).`).fadeIn(600).delay(1500).fadeOut(400, function(){
+          $('#successMsg').fadeIn(400);
+        });
+        successModal.show();
+      });
+    });
+  </script>
+</body>
+</html>
